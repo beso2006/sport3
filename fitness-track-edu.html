@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مضمار التربية الرياضية - الفصل الرابع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-deep: #1a6b2e;
+  --green-mid: #2d9e4f;
+  --green-bright: #3ec96b;
+  --green-light: #a8e6bc;
+  --green-pale: #d4f5e0;
+  --orange: #ff6b1a;
+  --orange-light: #ffb380;
+  --white: #ffffff;
+  --cream: #f9fef2;
+  --track-line: rgba(255,255,255,0.18);
+  --shadow: 0 8px 32px rgba(30,100,50,0.18);
+  --shadow-card: 0 4px 24px rgba(30,100,50,0.13);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--green-deep);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ===== TRACK BACKGROUND ===== */
+.track-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: 
+    radial-gradient(ellipse at 20% 50%, #23893a 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, #1e7a32 0%, transparent 55%),
+    linear-gradient(160deg, #1a6b2e 0%, #145523 40%, #1e7a32 100%);
+  overflow: hidden;
+}
+.track-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(90deg, var(--track-line) 0px, var(--track-line) 3px, transparent 3px, transparent 80px),
+    repeating-linear-gradient(0deg, var(--track-line) 0px, var(--track-line) 3px, transparent 3px, transparent 80px);
+  opacity: 0.3;
+}
+.track-oval {
+  position: absolute;
+  border-radius: 50%;
+  border: 4px solid rgba(255,255,255,0.08);
+}
+.oval1 { width: 900px; height: 400px; top: 10%; left: 50%; transform: translateX(-50%); }
+.oval2 { width: 700px; height: 300px; top: calc(10% + 50px); left: 50%; transform: translateX(-50%); }
+.oval3 { width: 500px; height: 200px; top: calc(10% + 100px); left: 50%; transform: translateX(-50%); }
+.oval4 { width: 900px; height: 400px; bottom: 5%; left: 50%; transform: translateX(-50%); }
+
+/* ===== HEADER ===== */
+.header {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  padding: 40px 20px 20px;
+}
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--orange);
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 18px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+  animation: pulse-badge 2s infinite;
+}
+@keyframes pulse-badge {
+  0%,100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255,107,26,0.5); }
+  50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(255,107,26,0); }
+}
+.header h1 {
+  font-family: 'Tajawal', sans-serif;
+  font-size: clamp(26px, 5vw, 48px);
+  font-weight: 900;
+  color: white;
+  line-height: 1.2;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+.header h1 span { color: var(--green-bright); }
+.header p {
+  color: var(--green-light);
+  font-size: clamp(13px, 2vw, 16px);
+  margin-top: 10px;
+  font-weight: 500;
+}
+.header-icons {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.icon-pill {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(10px);
+}
+
+/* ===== NAV TABS ===== */
+.nav-wrap {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.nav-wrap::-webkit-scrollbar { display: none; }
+.tab-btn {
+  background: rgba(255,255,255,0.1);
+  border: 2px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.8);
+  padding: 9px 18px;
+  border-radius: 50px;
+  font-family: 'Cairo', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.3s;
+  backdrop-filter: blur(8px);
+}
+.tab-btn:hover { background: rgba(255,255,255,0.2); color: white; }
+.tab-btn.active {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: white;
+  box-shadow: 0 4px 20px rgba(255,107,26,0.4);
+  transform: translateY(-2px);
+}
+
+/* ===== MAIN CONTENT ===== */
+.main {
+  position: relative;
+  z-index: 10;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+.section { display: none; }
+.section.active { display: block; }
+
+/* ===== STATION CARDS ===== */
+.station-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding: 18px 22px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(12px);
+}
+.station-num {
+  width: 50px; height: 50px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 900; color: white;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(255,107,26,0.4);
+}
+.station-header h2 {
+  font-size: clamp(16px, 3vw, 22px);
+  font-weight: 800;
+  color: white;
+}
+.station-header p { color: var(--green-light); font-size: 13px; margin-top: 2px; }
+
+.card {
+  background: rgba(255,255,255,0.97);
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 6px; height: 100%;
+  background: linear-gradient(180deg, var(--green-bright), var(--orange));
+  border-radius: 0 22px 22px 0;
+}
+
+.card-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--green-deep);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-title .icon-circle {
+  width: 36px; height: 36px;
+  background: var(--green-pale);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  animation: pulse-icon 3s infinite;
+}
+@keyframes pulse-icon {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.card p {
+  color: #2c5f3a;
+  font-size: 14.5px;
+  line-height: 1.85;
+  font-weight: 500;
+}
+
+.highlight-box {
+  background: linear-gradient(135deg, var(--green-pale), #e8fdf0);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 12px 0;
+  border-right: 4px solid var(--green-bright);
+}
+.highlight-box.orange {
+  background: linear-gradient(135deg, #fff6f0, #ffe8d6);
+  border-right-color: var(--orange);
+}
+.highlight-box h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--green-deep);
+  margin-bottom: 8px;
+}
+.highlight-box.orange h4 { color: #b84400; }
+.highlight-box ul {
+  list-style: none;
+  padding: 0;
+}
+.highlight-box ul li {
+  color: #2c5f3a;
+  font-size: 14px;
+  padding: 4px 0;
+  padding-right: 20px;
+  position: relative;
+  line-height: 1.7;
+  font-weight: 500;
+}
+.highlight-box ul li::before {
+  content: '✓';
+  position: absolute;
+  right: 0;
+  color: var(--green-mid);
+  font-weight: 900;
+}
+.highlight-box.orange ul li::before { color: var(--orange); }
+
+/* ===== TABLE ===== */
+.table-wrap { overflow-x: auto; margin: 12px 0; border-radius: 14px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 420px;
+  font-size: 13.5px;
+}
+thead th {
+  background: var(--green-deep);
+  color: white;
+  padding: 12px 16px;
+  text-align: center;
+  font-weight: 700;
+}
+thead th:first-child { border-radius: 0 14px 0 0; }
+thead th:last-child { border-radius: 14px 0 0 0; }
+tbody tr:nth-child(even) { background: var(--green-pale); }
+tbody tr:nth-child(odd) { background: white; }
+tbody td {
+  padding: 11px 16px;
+  text-align: center;
+  color: #1a4428;
+  font-weight: 600;
+  border-bottom: 1px solid #d4f5e0;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:last-child td:first-child { border-radius: 0 0 14px 0; }
+tbody tr:last-child td:last-child { border-radius: 0 0 0 14px; }
+
+/* ===== KEYWORD TAGS ===== */
+.keywords-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0;
+}
+.keyword-tag {
+  background: var(--green-deep);
+  color: white;
+  padding: 7px 16px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: default;
+  transition: all 0.3s;
+}
+.keyword-tag:hover {
+  background: var(--orange);
+  transform: scale(1.05);
+}
+.keyword-tag.orange { background: var(--orange); }
+
+/* ===== EXERCISE CARD ===== */
+.exercise-card {
+  background: linear-gradient(135deg, #e8fdf0 0%, #f0fff5 100%);
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 14px;
+  border: 1.5px solid var(--green-light);
+  position: relative;
+}
+.exercise-card .ex-num {
+  position: absolute;
+  top: -12px;
+  right: 20px;
+  background: var(--orange);
+  color: white;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  font-weight: 900;
+}
+.exercise-card h4 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--green-deep);
+  margin-bottom: 6px;
+  margin-top: 4px;
+}
+.exercise-card .ex-method {
+  font-size: 13.5px;
+  color: #2c5f3a;
+  margin-bottom: 6px;
+  line-height: 1.7;
+  font-weight: 500;
+}
+.ex-goal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green-deep);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ===== QUIZ SECTION ===== */
+.quiz-intro {
+  background: rgba(255,255,255,0.95);
+  border-radius: 22px;
+  padding: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+.quiz-intro h2 {
+  font-size: clamp(18px,4vw,26px);
+  font-weight: 900;
+  color: var(--green-deep);
+  margin-bottom: 8px;
+}
+.quiz-intro p { color: #3a6b4a; font-size: 14px; font-weight: 500; }
+.quiz-stats {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.qstat {
+  background: var(--green-pale);
+  border-radius: 16px;
+  padding: 12px 20px;
+  text-align: center;
+  min-width: 90px;
+}
+.qstat .num { font-size: 22px; font-weight: 900; color: var(--green-deep); }
+.qstat .lbl { font-size: 11px; color: #3a6b4a; font-weight: 600; }
+
+/* ===== TRUE/FALSE QUESTIONS ===== */
+.tf-card {
+  background: white;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 20px rgba(30,100,50,0.1);
+  border: 2px solid transparent;
+  transition: all 0.4s;
+}
+.tf-card.correct-reveal { border-color: var(--green-bright); background: #f0fff5; }
+.tf-card.wrong-reveal { border-color: #ff4d4d; background: #fff5f5; }
+.tf-q {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a4428;
+  margin-bottom: 14px;
+  line-height: 1.8;
+}
+.tf-q .q-num {
+  display: inline-flex;
+  width: 26px; height: 26px;
+  background: var(--orange);
+  color: white;
+  border-radius: 50%;
+  align-items: center; justify-content: center;
+  font-size: 12px;
+  margin-left: 8px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.tf-btns { display: flex; gap: 10px; }
+.tf-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 14px;
+  border: 2px solid;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.tf-btn.true-btn {
+  border-color: var(--green-mid);
+  color: var(--green-mid);
+  background: white;
+}
+.tf-btn.false-btn {
+  border-color: #e04444;
+  color: #e04444;
+  background: white;
+}
+.tf-btn.selected.correct { background: var(--green-mid); color: white; border-color: var(--green-mid); }
+.tf-btn.selected.wrong { background: #e04444; color: white; border-color: #e04444; }
+.tf-answer {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: none;
+  animation: slideDown 0.4s ease;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tf-answer.show { display: block; }
+.tf-answer.correct-ans { background: #e8fdf0; color: var(--green-deep); border: 1px solid var(--green-light); }
+.tf-answer.wrong-ans { background: #fff0f0; color: #c0392b; border: 1px solid #ffb3b3; }
+
+/* ===== MCQ QUESTIONS ===== */
+.mcq-card {
+  background: white;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 20px rgba(30,100,50,0.1);
+}
+.mcq-q {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a4428;
+  margin-bottom: 14px;
+  line-height: 1.8;
+}
+.mcq-opts { display: grid; gap: 8px; }
+.mcq-opt {
+  padding: 11px 16px;
+  border-radius: 12px;
+  border: 2px solid #d4f5e0;
+  font-family: 'Cairo', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: right;
+  transition: all 0.3s;
+  color: #1a4428;
+  background: #f9fef2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.mcq-opt:hover:not(.disabled) { border-color: var(--green-mid); background: var(--green-pale); }
+.mcq-opt.correct-opt { background: #e8fdf0; border-color: var(--green-mid); color: var(--green-deep); }
+.mcq-opt.wrong-opt { background: #fff0f0; border-color: #e04444; color: #c0392b; }
+.mcq-opt.disabled { cursor: default; pointer-events: none; }
+.opt-letter {
+  width: 26px; height: 26px;
+  background: var(--green-pale);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--green-deep);
+  flex-shrink: 0;
+}
+.mcq-answer {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #e8fdf0;
+  color: var(--green-deep);
+  border: 1px solid var(--green-light);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: none;
+  animation: slideDown 0.4s ease;
+}
+.mcq-answer.show { display: block; }
+
+/* ===== FLIP CARDS (Essay) ===== */
+.flip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+.flip-card-wrap {
+  height: 240px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+.flip-card-inner {
+  position: relative;
+  width: 100%; height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.flip-card-wrap.flipped .flip-card-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.flip-front {
+  background: linear-gradient(135deg, var(--green-deep) 0%, #1e7a32 100%);
+  box-shadow: 0 6px 24px rgba(30,100,50,0.3);
+}
+.flip-front .flip-icon { font-size: 32px; margin-bottom: 12px; animation: bounce-icon 2s infinite; }
+@keyframes bounce-icon {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.flip-front h3 {
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+.flip-front .flip-hint {
+  color: var(--green-light);
+  font-size: 11px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.flip-back {
+  background: linear-gradient(135deg, #fff9f5 0%, #fff 100%);
+  border: 2px solid var(--orange-light);
+  transform: rotateY(180deg);
+  box-shadow: 0 6px 24px rgba(255,107,26,0.2);
+  text-align: right;
+  align-items: flex-start;
+  overflow-y: auto;
+}
+.flip-back h4 { color: var(--orange); font-size: 13px; font-weight: 800; margin-bottom: 8px; }
+.flip-back p, .flip-back ul {
+  color: #2c3e50;
+  font-size: 12.5px;
+  line-height: 1.8;
+  font-weight: 500;
+}
+.flip-back ul { padding-right: 16px; }
+.flip-back li { margin-bottom: 4px; }
+
+/* ===== SCORE BOX ===== */
+.score-box {
+  background: rgba(255,255,255,0.95);
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 20px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+.score-display {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--green-deep);
+  line-height: 1;
+}
+.score-display span { color: var(--orange); }
+.score-label { color: #3a6b4a; font-size: 14px; font-weight: 600; margin-top: 6px; }
+.progress-bar-wrap {
+  background: var(--green-pale);
+  border-radius: 50px;
+  height: 16px;
+  margin: 14px 0;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  border-radius: 50px;
+  background: linear-gradient(90deg, var(--green-bright), var(--orange));
+  width: 0%;
+  transition: width 1s ease;
+}
+
+/* ===== SECTION INTRO ===== */
+.section-intro {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 18px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(10px);
+}
+.section-intro h3 { color: white; font-size: 16px; font-weight: 800; margin-bottom: 8px; }
+.section-intro p { color: var(--green-light); font-size: 13px; line-height: 1.7; font-weight: 500; }
+.section-intro ul { list-style: none; padding: 0; margin-top: 8px; }
+.section-intro ul li {
+  color: var(--green-light);
+  font-size: 13px;
+  padding: 3px 0;
+  padding-right: 18px;
+  position: relative;
+}
+.section-intro ul li::before { content: '🏃'; position: absolute; right: 0; font-size: 11px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .flip-grid { grid-template-columns: 1fr; }
+  .quiz-stats { gap: 8px; }
+  .qstat { min-width: 70px; padding: 10px 14px; }
+}
+
+/* ===== SCORE TRACKER ===== */
+.sticky-score {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 100;
+  background: rgba(26,107,46,0.92);
+  border: 2px solid var(--green-bright);
+  border-radius: 50px;
+  padding: 8px 16px;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 20px rgba(30,100,50,0.3);
+  transition: all 0.3s;
+}
+.sticky-score .s-num { color: var(--orange); font-size: 16px; }
+
+/* ===== CHAPTER TOC ===== */
+.toc-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+@media (max-width: 500px) { .toc-list { grid-template-columns: 1fr; } }
+.toc-item {
+  background: var(--green-pale);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green-deep);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-right: 3px solid var(--green-bright);
+}
+</style>
+</head>
+<body>
+
+<div class="track-bg">
+  <div class="track-oval oval1"></div>
+  <div class="track-oval oval2"></div>
+  <div class="track-oval oval3"></div>
+  <div class="track-oval oval4"></div>
+</div>
+
+<div class="sticky-score">
+  🏆 نقاطك: <span class="s-num" id="stickyScore">0</span>
+</div>
+
+<div class="header">
+  <div class="header-badge">⚡ مضمار التعلم النشط</div>
+  <h1>التربية الحركية<br><span>للفصل الرابع</span></h1>
+  <p>ذوو الاحتياجات الخاصة — الإعاقة العقلية والجسمية واضطراب اللغة والكلام</p>
+  <div class="header-icons">
+    <div class="icon-pill">⏱️ توقيت</div>
+    <div class="icon-pill">📣 صافرة</div>
+    <div class="icon-pill">✅ تمرين</div>
+    <div class="icon-pill">💪 لياقة</div>
+    <div class="icon-pill">🏃 حركة</div>
+  </div>
+</div>
+
+<div class="nav-wrap">
+  <button class="tab-btn active" onclick="showSection('content')">📚 المحتوى التفصيلي</button>
+  <button class="tab-btn" onclick="showSection('tf')">✅ صح وخطأ</button>
+  <button class="tab-btn" onclick="showSection('mcq')">🎯 اختيار من متعدد</button>
+  <button class="tab-btn" onclick="showSection('essay')">🏆 مستوى البطل</button>
+  <button class="tab-btn" onclick="showSection('keywords')">🔑 الكلمات المفتاحية</button>
+</div>
+
+<div class="main">
+
+<!-- ===================== CONTENT SECTION ===================== -->
+<div id="content" class="section active">
+
+  <!-- TOC -->
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">📋</div> محتويات الفصل الرابع</div>
+    <div class="toc-list">
+      <div class="toc-item">📌 مقدمة وتمهيد</div>
+      <div class="toc-item">🧠 تعريف الإعاقة العقلية</div>
+      <div class="toc-item">📊 التصنيف التربوي للإعاقة</div>
+      <div class="toc-item">🧬 خصائص المعاقين عقلياً</div>
+      <div class="toc-item">⚠️ مشكلات المعاقين وحلولها</div>
+      <div class="toc-item">🏋️ البرامج الحركية للمعاقين</div>
+      <div class="toc-item">🦽 الإعاقة الجسمية وأسبابها</div>
+      <div class="toc-item">📈 النمو الحركي للمعاقين</div>
+      <div class="toc-item">🎯 المهارات الحركية الدقيقة</div>
+      <div class="toc-item">💬 اضطرابات اللغة والكلام</div>
+      <div class="toc-item">🔑 الكلمات المفتاحية</div>
+      <div class="toc-item">❓ أسئلة الفصل</div>
+    </div>
+  </div>
+
+  <!-- STATION 1: INTRO -->
+  <div class="station-header">
+    <div class="station-num">1</div>
+    <div><h2>المحطة الأولى: الإعاقة العقلية — التعريف والتصنيف</h2><p>الأساس العلمي والتربوي</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">🧠</div> تعريف الإعاقة الذهنية</div>
+    <p>الإعاقة الذهنية (Mental Retardation) هي حالة تشير إلى أداء ذهني دون المتوسط، مصحوبة بقصور في السلوك التكيفي، يظهر خلال فترة النمو قبل بلوغ سن الثامنة عشرة.</p>
+    <div class="highlight-box">
+      <h4>🏛️ تعريف AAMD (1992) — الرابطة الأمريكية للإعاقة الذهنية:</h4>
+      <p style="color:#1a4428;font-size:14px;line-height:1.8;font-weight:600;">"الإعاقة الذهنية تشير إلى نمو ذهني ينشأ قبل النضج العام، يكون أبطأ مما يكون عليه الحال عند أفراد عاديين، وتبلغ درجة هذا الانخفاض حداً يمنع هؤلاء الأفراد من إدارة شؤونهم بأنفسهم بشكل مناسب."</p>
+    </div>
+    <div class="highlight-box orange">
+      <h4>🔑 المصطلحات العلمية المستخدمة:</h4>
+      <ul>
+        <li>Amentia — العته</li>
+        <li>Oligophrenia — قصور الفهم</li>
+        <li>Mental Deficiency — نقص ذهني</li>
+        <li>Mental Subnormality — دون الطبيعي</li>
+        <li>Mental Retardation — التأخر الذهني (الأكثر شيوعاً)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">📊</div> التصنيف التربوي للإعاقة الذهنية</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>الفئة</th><th>نسبة الذكاء (IQ)</th><th>الوصف التربوي</th><th>القدرة</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>القابلون للتعلم</strong><br>Educable</td>
+            <td>50 – 75</td>
+            <td>يمكنهم الاستفادة من برامج تعليمية عادية مع بطء في التعلم</td>
+            <td>✅ قدرة جيدة نسبياً</td>
+          </tr>
+          <tr>
+            <td><strong>القابلون للتدريب</strong><br>Trainable</td>
+            <td>30 – 50</td>
+            <td>يمكن تعليمهم مهارات رعاية ذاتية وأعمال منزلية بسيطة</td>
+            <td>⚠️ محدود</td>
+          </tr>
+          <tr>
+            <td><strong>غير القابلين للتدريب</strong><br>Untrainable</td>
+            <td>أقل من 30</td>
+            <td>يحتاجون لرعاية كاملة ومستمرة في مؤسسات متخصصة</td>
+            <td>❌ يحتاج رعاية كاملة</td>
+          </tr>
+          <tr>
+            <td><strong>فوق المتوسط / بطيء التعلم</strong></td>
+            <td>75 – 90</td>
+            <td>قادرون على ملاءمة نفسهم ومتطلبات الحياة العادية</td>
+            <td>🟡 مقبول</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- STATION 2: CHARACTERISTICS -->
+  <div class="station-header">
+    <div class="station-num">2</div>
+    <div><h2>المحطة الثانية: خصائص المعاقين عقلياً</h2><p>الجوانب الجسمية والمعرفية والانفعالية</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">💪</div> الخصائص الجسمية والحركية</div>
+    <div class="highlight-box">
+      <ul>
+        <li>يميل المعاق ذهنياً إلى الضعف في مهارات التوازن والتنسيق الحركي</li>
+        <li>انخفاض في القدرة على أداء مهام الطرح والضرب الحركي مقارنة بالعاديين</li>
+        <li>ضعف في مهارة الملاحقة (Tracking) وصعوبة في المهام الحركية المعقدة</li>
+        <li>يتأخر عادةً في النمو الحركي في مرحلة النمو الطبيعية</li>
+        <li>ضعف في القوى العضلية واستدامة الجهد البدني</li>
+        <li>مشكلات في الانتباه والتركيز أثناء الأداء الحركي</li>
+      </ul>
+    </div>
+    <div class="highlight-box orange">
+      <h4>🧩 الخصائص المعرفية:</h4>
+      <ul>
+        <li>لا يصل المعاق إلى مستوى التجريد والتفكير المنطقي العالي</li>
+        <li>ينمو عقلياً لكن لا يتجاوز في الغالب مستوى الطفل في الثانية عشرة</li>
+        <li>لا يتعلم بنفس الطريقة المعتادة ويحتاج إلى تكرار مكثف</li>
+        <li>صعوبة في التعميم — ما يتعلمه في موقف لا ينقله تلقائياً لمواقف أخرى</li>
+        <li>لديه ذاكرة قصيرة المدى ضعيفة نسبياً</li>
+      </ul>
+    </div>
+    <div class="highlight-box">
+      <h4>😊 الخصائص الانفعالية والاجتماعية:</h4>
+      <ul>
+        <li>يمكنه بناء علاقات اجتماعية مقبولة في البيئة المناسبة</li>
+        <li>قد يعاني من اضطرابات انفعالية في مواقف الإحباط</li>
+        <li>يحتاج إلى تأكيد من المحيطين — يتأثر بالنجاح والفشل بشكل واضح</li>
+        <li>يعيش في الحاضر أكثر من توقع المستقبل</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STATION 3: PROBLEMS & SOLUTIONS -->
+  <div class="station-header">
+    <div class="station-num">3</div>
+    <div><h2>المحطة الثالثة: المشكلات الحركية وطرق حلها</h2><p>استراتيجيات التدخل العلاجي</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">⚠️</div> المشكلات الحركية وحلولها</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>المشكلة</th><th>الحل المقترح</th></tr></thead>
+        <tbody>
+          <tr><td>بطء في المهارات الحركية الأساسية كالجري</td><td>تمارين بناء القدرة التدريجية مع المكافأة الفورية</td></tr>
+          <tr><td>انخفاض اللياقة البدنية والتوازن</td><td>برنامج متكامل من عناصر بدنية ومهارية</td></tr>
+          <tr><td>ضعف مهارة التوازن</td><td>تمارين التوازن الثابت والمتحرك على التدريج</td></tr>
+          <tr><td>صعوبة التعلم الحركي بالطرق التقليدية</td><td>التعلم التجريبي — رؤية نموذج وتقليده</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="highlight-box">
+      <h4>📋 المشكلات العقلية وحلولها:</h4>
+      <ul>
+        <li>لا يستطيع الانتباه في الألعاب ذات القواعد الطويلة → استخدام مهام حركية معروفة وقصيرة</li>
+        <li>صعوبة الاستيعاب بالطريقة الكلية → التجزئة والبدء من الجزء للكل</li>
+        <li>ضعف الانتباه والتركيز → التعلم بالحركة مع التعليمات الصوتية والبصرية</li>
+      </ul>
+    </div>
+    <div class="highlight-box orange">
+      <h4>💭 المشكلات النفسية وحلولها:</h4>
+      <ul>
+        <li>قد يشعرون بالإحباط والفشل → تصميم أنشطة تضمن النجاح المتكرر</li>
+        <li>تدني الثقة بالنفس → تشجيع مستمر وإبراز الإيجابيات</li>
+        <li>قد يعزلون أنفسهم → تصميم ألعاب جماعية تشجع على التفاعل</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STATION 4: PHYSICAL PROGRAMS -->
+  <div class="station-header">
+    <div class="station-num">4</div>
+    <div><h2>المحطة الرابعة: البرامج الحركية للمعاقين عقلياً</h2><p>الأهداف والمحتوى والإرشادات</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">🎯</div> أهداف البرامج الحركية للمعاقين عقلياً</div>
+    <div class="highlight-box">
+      <ul>
+        <li>تنمية شخصية الطفل بطريقة تشعره بالنجاح في أداء الأنشطة</li>
+        <li>تنمية المهارات الحركية من خلال تنمية التحكم في الجهاز الكبير والمهارات القيادية والأولية</li>
+        <li>إتاحة فرص الراحة والاسترخاء</li>
+        <li>تنوع المهارات في الأنشطة الحركية المناسبة لحاجات الطفل العقلية والنفسية والاجتماعية والبدنية</li>
+        <li>تنمية الاتجاهات الاجتماعية الإيجابية من خلال المجال الرياضي</li>
+        <li>تنمية الحس بالجسم والحركة وحل الصعاب في المواقع المختلفة</li>
+        <li>إكساب الطفل مهارات اجتماعية للانتباه والاستجابة من الآخرين</li>
+        <li>تنمية القدرة والتحكم في النفس عن طريق العمل الجماعي</li>
+        <li>تنمية العادات والاتجاهات الصحية الإيجابية</li>
+        <li>تنمية الشجاعة والتحكم في النفس والتعاون</li>
+        <li>تنمية شخصية الطفل بطريقة تشعره بالنجاح في أداء الأنشطة الحركية</li>
+        <li>تنمية عناصر القدرة والعمل الجماعي والميل المهني</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">🏃</div> الأنشطة الحركية المناسبة للمعاقين عقلياً</div>
+    <p style="margin-bottom:14px;">تشمل الأنشطة الحركية المناسبة ما يلي:</p>
+    <div class="highlight-box">
+      <h4>الأنشطة الأساسية (تنمية المهارات الحركية الطبيعية):</h4>
+      <ul>
+        <li>جري بأنواع وأنماط مختلفة</li>
+        <li>حجل بأنواع مختلفة</li>
+        <li>وثب بأنواع مختلفة</li>
+        <li>أنشطة التوازن والاسترخاء</li>
+        <li>أنشطة مشي</li>
+        <li>مهارات وثب وثلاثي</li>
+        <li>مهارات مشي وحجل واستلقاء</li>
+        <li>أنشطة متابعة الإيقاع والإيماءات</li>
+        <li>أنشطة منافسة إيجابية (كرة، كرة القدم، كرة سلة)</li>
+      </ul>
+    </div>
+    <div class="highlight-box orange">
+      <h4>الأنشطة التكميلية:</h4>
+      <ul>
+        <li>أنشطة في درجات الحركة والاستراتيجيات</li>
+        <li>أنشطة التوافق الحركي بين الزوج والشريك</li>
+        <li>الألعاب الجماعية التي تشمل أطفالاً مشاركة وإبداعاً وتنافساً</li>
+        <li>أنشطة تنمية عناصر اللياقة البدنية</li>
+        <li>ألعاب موانع وتدريب على التنسيق والإيقاع</li>
+        <li>ألعاب حجارة ودرج كان قائماً جانباً</li>
+        <li>الانتباه إلى القدرة على وصول الطفل إلى منافسات بطريقة ممتعة وناجحة</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">📋</div> الإرشادات الواجب مراعاتها عند تقديم البرامج الحركية للمعاقين عقلياً</div>
+    <div class="highlight-box">
+      <ul>
+        <li>مشاركة الطفل في مجموعة قائمة بذاتها — يجب اختيار مجموعة كبيرة من الألعاب لاستخدامها في كل نشاط حركي</li>
+        <li>اختيار الأنشطة والمهارات المناسبة لمستوى ذكاء كل مجموعة من الأطفال — لا ينبغي الانتقال إلى أنشطة عالية بحيث يحصل من خلالها فرص نجاح</li>
+        <li>الإلغاء عند قدرات المعاقين عقلياً — يجب مراعاتها جانباً ممارستها لأنشطة</li>
+        <li>لا تنمو المهارات الوظيفية في آن واحد — يجب الانتباه أن الطفل ذهنياً وولياً على استجابة مع آخرين</li>
+        <li>اختيار الألعاب والمهارات المناسبة وفق طاقة الطفل وفي حدود خبراتهم ونجاح في هذه الألعاب</li>
+        <li>اختيار الألعاب حيث تعلم الطفل كيف يتصرف ليوميه فيها من خلال تنمية مهارات حركية لكل يوميه</li>
+        <li>استخدام وصف مسبق لكي مناسباً يتبعه المعلم عند قدوم جرء إلى الأنشطة والألعاب والأداء المطلوب وكيفية تقييم ومراجعة وصور مصنوعة من مواد غير صعبة أو جاهزة</li>
+        <li>التحكم بالاستيعاب والمراجعة لخصوصاً مع الأطفال الأقل أو كثير الخبرة</li>
+        <li>التوافق بالتدرج في محتوى وطاقة وعمل في أثناء أداء مهارات والأنشطة المختلفة</li>
+        <li>التكون تعليماً مرتبطاً وقصيرة حتى يراعى الطفل ويراعى عقلياً بعقلية عادية</li>
+        <li>اختيار نماذج ادائية مدائية كالمجلة المعرفية والبصرية — خاصة عند الأطفال الأقل أو كثير الخبرة</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STATION 5: PHYSICAL DISABILITY -->
+  <div class="station-header">
+    <div class="station-num">5</div>
+    <div><h2>المحطة الخامسة: الإعاقة الجسمية</h2><p>الأسباب والأنواع وبرامج العلاج</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">🦽</div> تعريف الإعاقة الجسمية</div>
+    <p>الإعاقة الجسمية هي إصابة عضوية أو صحية تحول دون اللياقة الحركية، وقد تكون الإصابة بسيطة أو متوسطة أو شديدة. وقد تحدث في الجهاز العصبي المركزي، أو الهيكل العظمي، أو العضلات، أو الجهاز التنفسي.</p>
+    <div class="highlight-box">
+      <h4>🔬 أسباب الإعاقة الجسمية:</h4>
+      <ul>
+        <li>إصابة الجهاز العصبي المركزي</li>
+        <li>هلاك أو ضمور عضلي</li>
+        <li>إصابات العضلات</li>
+        <li>الأوبئة والإصابة بالأمراض الخارجية قبل الولادة وبعد الولادة</li>
+        <li>سوء التغذية والأمراض الوراثية وانقطاع الأوكسجين أثناء الولادة</li>
+        <li>الحوادث والإصابات بسبب عوامل بيئية</li>
+        <li>الاستعداد الجيني والإصابة ببعض الأمراض والحصبة الألمانية</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">📋</div> تصنيف الإعاقة الجسمية</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>النوع</th><th>الأمثلة</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>إصابة الجهاز العصبي المركزي</strong></td>
+            <td>شلل دماغي، صرع حركي شلل الأطفال، إصابة درجة عصبية</td>
+          </tr>
+          <tr>
+            <td><strong>إصابة الجهاز العضلي والهيكلي</strong></td>
+            <td>تشوه أو عرض في الطرف، تشوه واكتسابي مؤلم، هان عضلي ومفاصل، انحراء وتشوه وانعدام ذو عضلي ومؤسسات</td>
+          </tr>
+          <tr>
+            <td><strong>إصابة عضلات بسبب الأمراض</strong></td>
+            <td>الروماتيزم، الإيدز، السكري، السكتة الدماغية</td>
+          </tr>
+          <tr>
+            <td><strong>إصابة بعض الأجهزة الداخلية</strong></td>
+            <td>جهاز تنفسي بمرض رئوي أو قلبي، رعاية خاصة خوفية، مرض مؤلم</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- STATION 6: MOTOR DEVELOPMENT -->
+  <div class="station-header">
+    <div class="station-num">6</div>
+    <div><h2>المحطة السادسة: النمو الحركي للمعاقين جسمياً</h2><p>الخصائص الحركية والتدخل العلاجي</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">📈</div> خصائص النمو الحركي للمعاقين جسمياً</div>
+    <p>لا يختلف النمو الحركي لأطفال المعاقين حركياً عن نفسه لدى الأطفال العاديين من حيث التسلسل والمراحل، وإن كان الوقت اللازم لكل مرحلة وجانب منه قد يتفاوت.</p>
+    <div class="highlight-box orange">
+      <h4>التحديات الحركية الرئيسية:</h4>
+      <ul>
+        <li>مشكلات نفسية تشمل الانسحابية، والانطوائية، والعدائية</li>
+        <li>مشكلات اجتماعية تتعلق بالاتصال المتبادل والمشاركة في الأنشطة المختلفة</li>
+        <li>تأخر ملحوظ في النمو الحركي وتأثير مباشر على النمو الشامل</li>
+        <li>نقص في القدرة البدنية عند الأطفال ذوي الإعاقة الحركية</li>
+      </ul>
+    </div>
+    <div class="highlight-box">
+      <h4>💡 التوصيات والتدخل العلاجي:</h4>
+      <ul>
+        <li>الاهتمام بالتعليم عبر البرامج الحركية لتنمية عناصر اللياقة البدنية لدى الأطفال المعاقين حركياً</li>
+        <li>عناية بتدريب عناصر كبيرة من اللياقة البدنية حتى تصل مرحلة البلوغ وتطورها من خلال ألعاب منظمة بالسباحة والجذب بالحركة</li>
+        <li>استخدام وسائل عصرية بالطرق الطبيعية وسهلة الأداء للمعاق حركياً</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STATION 7: FINE MOTOR SKILLS -->
+  <div class="station-header">
+    <div class="station-num">7</div>
+    <div><h2>المحطة السابعة: المهارات الحركية الدقيقة</h2><p>الأساس العلمي للنطق واللغة والكلام</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">🔬</div> المهارات الحركية الدقيقة</div>
+    <p>وفيما يتعلق بالمهارات الحركية الدقيقة ومستوى نموها، وضح جاهلو — بينلي بطريقة دراسة أن حوالي <strong>35%</strong> من الأطفال ذوي الإعاقة يمكنهم بطريقة بنجاح، بينما وصل نسبة <strong>69%</strong> لدى الأطفال في الرابعة وإلى <strong>94%</strong> لدى الأطفال الأكبر سناً.</p>
+    <div class="highlight-box">
+      <h4>📌 المهارات الحركية الأساسية (Fundamental Motor Skills):</h4>
+      <p>الحركات الأساسية هي الحركات التي تشكل الوحدات الأولية الصغيرة في الحركة الشاملة للطفل، ويجب البناء عليها في برامج التربية الحركية وذلك لأن الطفل من خلال تعلم وتطبيق الحركة الأساسية كطريقة في الألعاب الصغيرة والاكتشاف وتحسين الأداء وتنمية القدرة.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">🔄</div> أنماط الحركات الأساسية</div>
+    <div class="highlight-box">
+      <h4>1. الحركات البنائية (Constructive Movements):</h4>
+      <p style="font-size:14px;color:#1a4428;font-weight:500;line-height:1.7;">هي الحركات التي يمكن تحليلها وتعديلها وتطويرها من خلال المراجعة المختلفة جانب ممارسة الأنشطة الحركية، وتشمل حركات (جري — وجب — مشي — وثب — مشي وثب وثلاثي) وحركات خاصة بالأنشطة الإيجابية، إذ أن هذه الحركات تحتاج إلى مشاركة وتوجيهاً جانب ممارسة الأنشطة الحركية.</p>
+    </div>
+    <div class="highlight-box orange">
+      <h4>2. الحركات غير البنائية (Non-Constructive Movements):</h4>
+      <ul>
+        <li><strong>حركات تعبيرية:</strong> تتيح حالات تعبيرية من خلال حركة، ويقوم فيها الطفل بالعمل والانتباه والتحكم وتحسين الطريقة فيها</li>
+        <li><strong>حركات خيالية:</strong> وهي الحركات التي يستعمل فيها بعض الأشياء الحية أو الأشياء المألوفة أو الخيالية، بحسب ما يميل ويختار وبالطريقة إلى يهمها مناسبة</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STATION 8: LANGUAGE DISORDERS -->
+  <div class="station-header">
+    <div class="station-num">8</div>
+    <div><h2>المحطة الثامنة: البرامج الحركية واضطرابات اللغة والكلام</h2><p>العلاقة بين الحركة واللغة</p></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">💬</div> دور البرامج الحركية في تطوير مهارات اللغة والكلام</div>
+    <div class="highlight-box">
+      <h4>🧠 التكامل الحسي الحركي:</h4>
+      <p style="font-size:14px;color:#1a4428;font-weight:500;line-height:1.7;">الحركة تُدمج أنشطة جسدية وعقلية، إذ إن عملية الحركة تدمج معلومات حسية من مختلف أنحاء الجسم. فتطور اللغة والكلام اذا كان ارتباط حركي يُوجد وكان حركياً، حيث يتعلم الطفل على فهم علاقة بين جسده والعالم من حوله، وهو أساس اكتساب مفاهيم لغوية.</p>
+    </div>
+    <div class="highlight-box orange">
+      <h4>🎯 كيف تساهم البرامج الحركية في علاج اضطرابات اللغة والكلام؟</h4>
+      <ul>
+        <li><strong>تحسين الانتباه والتركيز:</strong> العديد من الأنشطة الحركية تتطلب من الطفل الانتباه والتركيز لتنفيذ التعليمات بشكل صحيح، وهذه المهارات ضرورية للتعلم اللغوي</li>
+        <li><strong>تطوير الذاكرة:</strong> الأنشطة الحركية كتذكر سلسلة من الحركات في الاستراتيجيات تساعد على تطوير الذاكرة اللازمة لتخزين الكلمات والقواعد اللغوية</li>
+        <li><strong>زيادة الثقة بالنفس:</strong> عندما ينجح الطفل في أداء الأنشطة الحركية يشعر بالارتياح والثقة، مما ينعكس إيجاباً على استعداده للتواصل والتفاعل مع الآخرين</li>
+        <li><strong>تحفيز اللغة التعبيرية:</strong> دائماً تتضمن الأنشطة الحركية استخدام الكلمات للتعبير عن الحركات ومهنها، وهذه فرصة ثمينة لتوسيع مفردات الطفل وتشجيعه على استخدام اللغة للتعبير عن أفكاره ومشاعره</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">🏋️</div> تمارين حركية لعلاج اضطرابات اللغة والكلام</div>
+
+    <div class="exercise-card">
+      <div class="ex-num">1</div>
+      <h4>تمارين التنفس العميق</h4>
+      <p class="ex-method"><strong>الطريقة:</strong> اجعل الطفل يستلقي على ظهره، وضع يدك على بطنه واطلب منه أن يأخذ نفساً عميقاً من أنفه حتى تشعر ببطنه ترتفع، ثم أخرج الهواء ببطء من فمه حتى تشعر ببطنه تنخفض.</p>
+      <span class="ex-goal">🎯 الهدف: تحسين التحكم في التنفس وتقوية الجهاز التنفسي الأساسي للنطق السليم</span>
+    </div>
+
+    <div class="exercise-card">
+      <div class="ex-num">2</div>
+      <h4>تمارين الاسترخاء</h4>
+      <p class="ex-method"><strong>الطريقة:</strong> اطلب من الطفل أن يسترخي ويغمض عينيه، ثم ابدأ بتوجيهه لشد عضلات أجزاء مختلفة من جسمه (مثل القدمين، اليدين، الوجه) لبضع ثوانٍ ثم إرخائها.</p>
+      <span class="ex-goal">🎯 الهدف: تخفيف التوتر العضلي الذي قد يؤثر على النطق، وتعزيز الوعي بالجسم</span>
+    </div>
+
+    <div class="exercise-card">
+      <div class="ex-num">3</div>
+      <h4>تمارين الشفاه</h4>
+      <p class="ex-method"><strong>الطريقة:</strong> اطلب من الطفل أن يقوم بحركات مختلفة بشفتيه: ضم الشفتين وإبرازهما للأمام، فتح الشفتين وإغلاقهما بسرعة، تحريك الشفة العليا إلى الأعلى والسفلى إلى الأسفل بالتناوب، الابتسام ثم العودة إلى الوضع الطبيعي.</p>
+      <span class="ex-goal">🎯 الهدف: تقوية عضلات الشفاه وتحسين التحكم فيها للأصوات الشفوية مثل (و، م، ب)</span>
+    </div>
+
+    <div class="exercise-card">
+      <div class="ex-num">4</div>
+      <h4>تمارين اللسان</h4>
+      <p class="ex-method"><strong>الطريقة:</strong> إخراج اللسان ومده إلى أقصى حد ممكن، تحريك اللسان يميناً ويساراً، رفع اللسان إلى الأعلى ولمس الأنف، خفض اللسان إلى الأسفل ولمس الذقن، دفع اللسان ضد الخد الأيمن ثم الأيسر.</p>
+      <span class="ex-goal">🎯 الهدف: تقوية عضلات اللسان وتحسين مرونته وحركته للأصوات اللسانية (ت، د، ل، ر)</span>
+    </div>
+
+    <div class="exercise-card">
+      <div class="ex-num">5</div>
+      <h4>تمارين الفك</h4>
+      <p class="ex-method"><strong>الطريقة:</strong> اطلب من الطفل فتح الفم وإغلاقه ببطء وسرعة، تحريك الفك إلى الأمام والخلف، تحريك الفك يميناً ويساراً.</p>
+      <span class="ex-goal">🎯 الهدف: تقوية عضلات الفك وتحسين حركتها لتنظيم حركة الفم أثناء الكلام</span>
+    </div>
+
+    <div class="exercise-card">
+      <div class="ex-num">6</div>
+      <h4>تمارين النطق أمام المرآة</h4>
+      <p class="ex-method"><strong>الطريقة:</strong> اجلس مع الطفل أمام المرآة، واطلب منه أن يكرر الأصوات والكلمات التي يجد صعوبة في نطقها، مع التركيز على ملاحظة حركات فمه ولسانه وتصحيحها.</p>
+      <span class="ex-goal">🎯 الهدف: زيادة الوعي بحركات الفم واللسان أثناء النطق وتحسين القدرة على تصحيح الأخطاء</span>
+    </div>
+
+    <div class="exercise-card">
+      <div class="ex-num">7</div>
+      <h4>ألعاب النفخ</h4>
+      <p class="ex-method"><strong>الطريقة:</strong> استخدم ألعاباً مختلفة للنفخ: النفخ في البالونات أو فقاعات الصابون، النفخ في صفارات أو قصبات، النفخ لإطفاء شمع أو تحريك أجسام خفيفة.</p>
+      <span class="ex-goal">🎯 الهدف: تقوية عضلات الفم وتحسين التحكم في التنفس</span>
+    </div>
+
+    <div class="exercise-card">
+      <div class="ex-num">8</div>
+      <h4>ألعاب الغناء</h4>
+      <p class="ex-method"><strong>الطريقة:</strong> غنِّ مع الطفل أغاني بسيطة، مع التركيز على نطق الكلمات بوضوح وإيقاع.</p>
+      <span class="ex-goal">🎯 الهدف: تحسين القدرة على التحكم في الصوت والتنغيم وتوسيع المفردات</span>
+    </div>
+
+    <div class="exercise-card">
+      <div class="ex-num">9</div>
+      <h4>ألعاب المحاكاة</h4>
+      <p class="ex-method"><strong>الطريقة:</strong> قم بتقليد أصوات الحيوانات أو أصوات البيئة، واطلب من الطفل أن يقلدك.</p>
+      <span class="ex-goal">🎯 الهدف: تحسين القدرة على التمييز بين الأصوات وإنتاجها</span>
+    </div>
+
+    <div class="exercise-card">
+      <div class="ex-num">10</div>
+      <h4>ألعاب الأدوار</h4>
+      <p class="ex-method"><strong>الطريقة:</strong> شجع الطفل على لعب أدوار مختلفة، مثل لعب دور الطبيب أو المعلم أو البائع، واطلب منه أن يتحدث بصوت عالٍ وواضح.</p>
+      <span class="ex-goal">🎯 الهدف: تحسين القدرة على استخدام اللغة في مواقف مختلفة وزيادة الثقة بالنفس</span>
+    </div>
+  </div>
+</div>
+<!-- END CONTENT -->
+
+<!-- ===================== T/F SECTION ===================== -->
+<div id="tf" class="section">
+  <div class="quiz-intro">
+    <h2>🏁 مضمار الصح والخطأ</h2>
+    <p>25 سؤالاً من المحتوى — اضغط على إجابتك واكتشف النتيجة!</p>
+    <div class="quiz-stats">
+      <div class="qstat"><div class="num">25</div><div class="lbl">سؤال</div></div>
+      <div class="qstat"><div class="num" id="tfScore">0</div><div class="lbl">نقاط</div></div>
+      <div class="qstat"><div class="num" id="tfDone">0</div><div class="lbl">أُجيب</div></div>
+    </div>
+    <div class="progress-bar-wrap" style="margin-top:14px;">
+      <div class="progress-bar" id="tfProgress"></div>
+    </div>
+  </div>
+  <div id="tfQuestions"></div>
+</div>
+
+<!-- ===================== MCQ SECTION ===================== -->
+<div id="mcq" class="section">
+  <div class="quiz-intro">
+    <h2>🎯 سباق الاختيار من متعدد</h2>
+    <p>25 سؤالاً متعدد الخيارات — فكر واختر الإجابة الصحيحة!</p>
+    <div class="quiz-stats">
+      <div class="qstat"><div class="num">25</div><div class="lbl">سؤال</div></div>
+      <div class="qstat"><div class="num" id="mcqScore">0</div><div class="lbl">نقاط</div></div>
+      <div class="qstat"><div class="num" id="mcqDone">0</div><div class="lbl">أُجيب</div></div>
+    </div>
+    <div class="progress-bar-wrap" style="margin-top:14px;">
+      <div class="progress-bar" id="mcqProgress"></div>
+    </div>
+  </div>
+  <div id="mcqQuestions"></div>
+</div>
+
+<!-- ===================== ESSAY SECTION ===================== -->
+<div id="essay" class="section">
+  <div class="quiz-intro">
+    <h2>🏆 مستوى البطل الرياضي</h2>
+    <p>10 أسئلة مقالية — اقرأ السؤال وتأمل، ثم اقلب الكارت لترى الإجابة النموذجية!</p>
+    <div class="quiz-stats">
+      <div class="qstat"><div class="num">10</div><div class="lbl">سؤال</div></div>
+      <div class="qstat"><div class="num">🔄</div><div class="lbl">اقلب</div></div>
+      <div class="qstat"><div class="num">⭐</div><div class="lbl">متعمق</div></div>
+    </div>
+  </div>
+  <div class="flip-grid" id="essayCards"></div>
+</div>
+
+<!-- ===================== KEYWORDS SECTION ===================== -->
+<div id="keywords" class="section">
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">🔑</div> الكلمات المفتاحية للفصل الرابع</div>
+    <div class="keywords-wrap" id="kwWrap"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">❓</div> أسئلة الفصل الرابع (كما في الكتاب)</div>
+    <div class="highlight-box">
+      <h4>السؤال الأول:</h4>
+      <p style="font-size:14px;color:#1a4428;font-weight:600;line-height:1.8;">اذكر بعض المشكلات الحركية التي قد تواجه الأطفال ذوي الإعاقة الذهنية وكيفية عالجها؟</p>
+    </div>
+    <div class="highlight-box orange">
+      <h4>السؤال الثاني:</h4>
+      <p style="font-size:14px;color:#8b3a00;font-weight:600;line-height:1.8;">اذكر بعض الأنشطة الحركية التي تناسب مع خصائص الأطفال المعاقين جسدياً؟</p>
+    </div>
+    <div class="highlight-box">
+      <h4>السؤال الثالث:</h4>
+      <p style="font-size:14px;color:#1a4428;font-weight:600;line-height:1.8;">اذكروا أهم عناصر برنامج حركي للأطفال المعاقين جسدياً ما هي العوامل الجوهرية التي قامت بذلك؟</p>
+    </div>
+  </div>
+
+  <!-- Chapter Summary -->
+  <div class="card">
+    <div class="card-title"><div class="icon-circle">📝</div> خلاصة الفصل</div>
+    <div class="highlight-box">
+      <p style="font-size:14px;color:#1a4428;font-weight:600;line-height:1.9;">
+        عزيزتي الطالبة لقد قدمت لك في هذه الوحدة مجموعة من الموضوعات الجيدة لتكون حارسة لفهمك أمنية لتكون قادرة لكم فهم طبيعة الأطفال المعاقين عقلياً وجسمياً واضطراب اللغة والكلام واحتياجاتهم وأسباب تأخر نموهم الحركي، وكذلك ماهية البرامج الحركية ومدى المرونة المتوفرة عند إعداد تلك البرامج لتتناسب مع نوع ودرجة الإعاقة.
+      </p>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<script>
+// ===== DATA =====
+const tfData = [
+  { q: "الإعاقة الذهنية تعني أداءً ذهنياً دون المتوسط مصحوباً بقصور في السلوك التكيفي.", ans: true, exp: "صحيح. هذا هو التعريف العلمي المعتمد للإعاقة الذهنية من AAMD." },
+  { q: "الأطفال القابلون للتعلم (Educable) تتراوح نسبة ذكاؤهم بين 50-75.", ans: true, exp: "صحيح. فئة القابلين للتعلم درجة ذكاؤهم 50 إلى 75." },
+  { q: "الأطفال القابلون للتدريب (Trainable) ذكاؤهم يتراوح بين 50-75.", ans: false, exp: "خطأ. فئة القابلين للتدريب ذكاؤهم بين 30-50 وليس 50-75." },
+  { q: "يمكن للمعاق عقلياً أن يصل لمستوى التجريد الكامل والتفكير المجرد المعقد.", ans: false, exp: "خطأ. المعاق عقلياً لا يصل إلى مستوى التجريد الكامل بسبب محدودية القدرة الذهنية." },
+  { q: "الإعاقة الجسمية لا تؤثر على النمو الحركي الطبيعي للطفل.", ans: false, exp: "خطأ. الإعاقة الجسمية تؤثر بشكل مباشر وواضح على النمو الحركي." },
+  { q: "البرامج الحركية تساهم في تنمية الاتجاهات الاجتماعية الإيجابية للمعاقين.", ans: true, exp: "صحيح. من أهداف البرامج الحركية تنمية الاتجاهات الاجتماعية الإيجابية." },
+  { q: "الحركات البنائية هي الحركات التي يمكن تحليلها وتعديلها وتطويرها.", ans: true, exp: "صحيح. الحركات البنائية قابلة للتحليل والتعديل والتطوير عبر الممارسة." },
+  { q: "الحركات الخيالية هي نوع من الحركات البنائية.", ans: false, exp: "خطأ. الحركات الخيالية هي نوع من الحركات غير البنائية." },
+  { q: "تمارين التنفس العميق تساعد في تطوير مهارات النطق والكلام.", ans: true, exp: "صحيح. التحكم في التنفس هو أساس مهم للنطق السليم." },
+  { q: "تمارين اللسان تهدف إلى تحسين إنتاج الأصوات اللسانية مثل (ت، د، ل، ر).", ans: true, exp: "صحيح. تقوية عضلات اللسان تحسن إنتاج الأصوات اللسانية." },
+  { q: "البرامج الحركية للمعاقين عقلياً يجب أن تكون أطول وأكثر تعقيداً من البرامج العادية.", ans: false, exp: "خطأ. البرامج الحركية للمعاقين يجب أن تكون بسيطة وقصيرة ومتدرجة." },
+  { q: "الحركة تُدمج أنشطة جسدية وعقلية وتساهم في تطوير اللغة عبر التكامل الحسي الحركي.", ans: true, exp: "صحيح. التكامل الحسي الحركي هو آلية مهمة لتطوير اللغة والكلام." },
+  { q: "ألعاب الأدوار تساعد في تحسين استخدام اللغة في مواقف مختلفة.", ans: true, exp: "صحيح. ألعاب الأدوار تطور القدرة على استخدام اللغة في سياقات متنوعة." },
+  { q: "المعاق ذهنياً دائماً يعيش في عزلة اجتماعية تامة ولا يمكن دمجه مع الآخرين.", ans: false, exp: "خطأ. يمكن للمعاق ذهنياً بناء علاقات اجتماعية جيدة في البيئة المناسبة." },
+  { q: "نسبة الأطفال الأكبر سناً القادرين على أداء المهارات الحركية الدقيقة تبلغ 94%.", ans: true, exp: "صحيح. وصلت نسبة الأطفال الأكبر سناً إلى 94% في أداء المهارات الحركية الدقيقة." },
+  { q: "تمارين الشفاه تهدف لتحسين إنتاج الأصوات الشفوية مثل (و، م، ب).", ans: true, exp: "صحيح. عضلات الشفاه ضرورية للأصوات الشفوية." },
+  { q: "ألعاب النفخ تضعف عضلات الفم وتؤثر سلباً على التنفس.", ans: false, exp: "خطأ. ألعاب النفخ تقوي عضلات الفم وتحسن التحكم في التنفس." },
+  { q: "المهارات الحركية الدقيقة لا علاقة لها باضطرابات النطق والكلام.", ans: false, exp: "خطأ. للمهارات الحركية الدقيقة علاقة وثيقة مباشرة بقدرة الطفل على النطق الصحيح." },
+  { q: "الإعاقة الذهنية تكون فطرية فقط وليست مكتسبة.", ans: false, exp: "خطأ. الإعاقة الذهنية قد تكون فطرية أو مكتسبة نتيجة حوادث وأمراض." },
+  { q: "تعلم الغناء والإيقاع يساهم في تحسين مهارات الكلام والتواصل.", ans: true, exp: "صحيح. الغناء يحسن التحكم في الصوت والتنغيم ويوسع المفردات." },
+  { q: "من أهداف البرامج الحركية للمعاقين عقلياً تنمية الشجاعة والتحكم في النفس.", ans: true, exp: "صحيح. هذا من الأهداف المذكورة صراحةً في الكتاب المقرر." },
+  { q: "النمو الحركي للمعاق جسمياً يختلف كلياً في ترتيبه وتسلسله عن الطفل العادي.", ans: false, exp: "خطأ. التسلسل العام للنمو الحركي يبقى مشابهاً، لكن الوقت اللازم قد يختلف." },
+  { q: "تمارين النطق أمام المرآة تساعد الطفل في تصحيح أخطائه بنفسه.", ans: true, exp: "صحيح. المرآة تزيد الوعي بحركات الفم واللسان وتساعد في التصحيح الذاتي." },
+  { q: "البرامج الحركية للمعاقين يجب أن تراعي الفروق الفردية والاحتياجات الخاصة.", ans: true, exp: "صحيح. مراعاة الفروق الفردية شرط أساسي في تصميم البرامج الحركية الخاصة." },
+  { q: "الحركة التعبيرية كالرقص تساهم في تطوير الوعي الجسدي والتعبير عن المشاعر.", ans: true, exp: "صحيح. الحركة التعبيرية تنمي الوعي الجسدي وتتيح التعبير غير اللفظي." },
+];
+
+const mcqData = [
+  { q: "ما نسبة ذكاء الأطفال القابلين للتعلم (Educable)؟", opts: ["30-50", "50-75", "75-90", "أقل من 30"], ans: 1, exp: "نسبة ذكاء القابلين للتعلم بين 50 و 75." },
+  { q: "ما الهدف الرئيسي من تمارين الشفاه في علاج اضطرابات اللغة؟", opts: ["تقوية عضلات الرقبة", "تحسين التوازن", "تقوية عضلات الشفاه وتحسين إنتاج الأصوات الشفوية", "تطوير الذاكرة"], ans: 2, exp: "تمارين الشفاه تقوي العضلات لإنتاج الأصوات الشفوية (و، م، ب)." },
+  { q: "أي من التالي مثال على حركة بنائية؟", opts: ["تقليد حركة حيوان", "الجري والوثب والمشي", "رسم خيالي", "لعب دور طبيب"], ans: 1, exp: "الجري والوثب والمشي هي أمثلة على الحركات الأساسية البنائية." },
+  { q: "ما الذي يُعرّف الإعاقة الجسمية؟", opts: ["قصور في الذكاء فقط", "إصابة عضوية تحول دون اللياقة الحركية", "اضطراب انفعالي فقط", "قصور في اللغة فقط"], ans: 1, exp: "الإعاقة الجسمية هي إصابة عضوية أو صحية تحول دون اللياقة الحركية." },
+  { q: "ما نسبة الأطفال الأكبر سناً القادرين على المهارات الحركية الدقيقة؟", opts: ["35%", "50%", "69%", "94%"], ans: 3, exp: "نسبة الأطفال الأكبر سناً وصلت 94% في أداء المهارات الحركية الدقيقة." },
+  { q: "ما المصطلح العلمي لـ Mental Retardation؟", opts: ["التأخر الذهني", "النقص الجسمي", "الإعاقة السمعية", "الاضطراب اللغوي"], ans: 0, exp: "Mental Retardation تعني التأخر الذهني وهو الأكثر استخداماً." },
+  { q: "أي من التالي من أسباب الإعاقة الجسمية؟", opts: ["الحوادث والإصابات", "التعلم الخاطئ فقط", "الكسل والإهمال", "العوامل الاجتماعية فقط"], ans: 0, exp: "الحوادث والإصابات من الأسباب الرئيسية للإعاقة الجسمية." },
+  { q: "ما هدف ألعاب المحاكاة في علاج اضطرابات الكلام؟", opts: ["تقوية العضلات فقط", "تحسين التمييز بين الأصوات وإنتاجها", "زيادة الانتباه فقط", "تطوير الذاكرة البصرية"], ans: 1, exp: "ألعاب المحاكاة تحسن القدرة على التمييز بين الأصوات وإنتاجها." },
+  { q: "ما الذي يميز الحركات الخيالية؟", opts: ["تتبع قواعد صارمة", "مرتبطة بأشياء حية أو خيالية بحسب ما يميل إليه الطفل", "لا تحتاج إبداعاً", "تعتمد على المنافسة"], ans: 1, exp: "الحركات الخيالية تستخدم أشياء حية أو خيالية وتعتمد على خيال الطفل." },
+  { q: "أي تمرين يُقوّي عضلات اللسان ويساعد في إنتاج الأصوات اللسانية؟", opts: ["تمارين التنفس", "تمارين اللسان", "الألعاب الجماعية", "تمارين التوازن"], ans: 1, exp: "تمارين اللسان (إخراجه ومده وتحريكه) تقوي عضلاته لإنتاج أصوات (ت، د، ل، ر)." },
+  { q: "من أهداف البرامج الحركية للمعاقين عقلياً:", opts: ["تحقيق الانسحاب الاجتماعي", "تنمية الاتجاهات الاجتماعية الإيجابية", "زيادة الاعتماد على الآخرين", "تجنب النشاط البدني"], ans: 1, exp: "من الأهداف الصريحة تنمية الاتجاهات الاجتماعية الإيجابية والمشاركة." },
+  { q: "ما فئة الطفل الذي يحتاج لرعاية كاملة في مؤسسات متخصصة؟", opts: ["القابلون للتعلم", "القابلون للتدريب", "غير القابلين للتدريب", "بطيئو التعلم"], ans: 2, exp: "فئة غير القابلين للتدريب (IQ أقل من 30) يحتاجون رعاية كاملة." },
+  { q: "ما ترتيب Oligophrenia في قائمة مصطلحات الإعاقة الذهنية؟", opts: ["العته", "قصور الفهم", "التأخر الذهني", "دون الطبيعي"], ans: 1, exp: "Oligophrenia تعني قصور الفهم." },
+  { q: "ما الذي يحققه التكامل الحسي الحركي في تطوير اللغة؟", opts: ["عزل الطفل عن المحيط", "ربط الجسم بالعالم الخارجي مما يبني المفاهيم اللغوية", "تطوير القدرة الرياضية فقط", "تحسين الذاكرة طويلة المدى فقط"], ans: 1, exp: "التكامل الحسي الحركي يساعد الطفل على فهم علاقة جسده بالعالم وهو أساس اكتساب المفاهيم اللغوية." },
+  { q: "ما هدف تمارين الاسترخاء في سياق اضطرابات الكلام؟", opts: ["تطوير السرعة الحركية", "تخفيف التوتر العضلي الذي قد يؤثر على النطق", "تقوية عضلات الشفاه تحديداً", "تحسين الذاكرة العاملة"], ans: 1, exp: "الاسترخاء يخفف التوتر العضلي ويعزز الوعي بالجسم مما يساعد في النطق." },
+  { q: "ما نسبة ذكاء الأطفال القابلين للتدريب (Trainable)؟", opts: ["75-90", "50-75", "30-50", "أقل من 30"], ans: 2, exp: "القابلون للتدريب نسبة ذكاؤهم بين 30 و 50." },
+  { q: "أي الآتي يُعدّ حركة بنائية في البرامج الحركية؟", opts: ["تخيل طيران طائر", "قيادة سيارة خيالية", "الوثب ثلاثياً", "رسم لوحة فنية"], ans: 2, exp: "الوثب الثلاثي حركة أساسية بنائية قابلة للتدريب والتطوير." },
+  { q: "ما الهدف من ألعاب الأدوار في تطوير الكلام؟", opts: ["تحسين اللياقة القلبية", "تحسين القدرة على استخدام اللغة في مواقف مختلفة", "تطوير المهارات الحركية الكبيرة", "تعلم القواعد الرياضية"], ans: 1, exp: "ألعاب الأدوار تطور استخدام اللغة في سياقات مختلفة وتزيد الثقة بالنفس." },
+  { q: "ما المشكلة الرئيسية في التعلم لدى المعاق ذهنياً؟", opts: ["التعلم السريع جداً", "صعوبة التعميم ونقل ما تعلمه لمواقف أخرى", "التفوق في التفكير المجرد", "القدرة الزائدة على التركيز"], ans: 1, exp: "المعاق ذهنياً يجد صعوبة في تعميم ما يتعلمه من موقف لآخر." },
+  { q: "أي العبارات الآتية صحيحة حول ألعاب النفخ؟", opts: ["تضعف التنفس", "تقوي عضلات الفم وتحسن التحكم في التنفس", "تطور المهارات الاجتماعية فقط", "لا تأثير لها على النطق"], ans: 1, exp: "ألعاب النفخ تقوي عضلات الفم وتحسن التحكم في التنفس." },
+  { q: "ما الذي تحققه تمارين النطق أمام المرآة؟", opts: ["تقوية العضلات فقط", "تحسين الذاكرة", "زيادة الوعي بحركات الفم واللسان وتحسين تصحيح الأخطاء", "تطوير التوازن الحركي"], ans: 2, exp: "المرآة تزيد الوعي الذاتي بحركات الفم واللسان وتساعد في تصحيح الأخطاء." },
+  { q: "ما فائدة الغناء في تطوير الكلام؟", opts: ["لا علاقة له بالكلام", "يحسن التحكم في الصوت والتنغيم ويوسع المفردات", "يضعف الانتباه", "يقوي عضلات الجسم فقط"], ans: 1, exp: "الغناء يحسن التحكم في الصوت والتنغيم ويساعد في توسيع المفردات." },
+  { q: "ما المقصود بـ Amentia في تصنيف الإعاقة الذهنية؟", opts: ["التأخر الذهني البسيط", "العته — وهو مصطلح قديم للإعاقة الذهنية", "الاضطراب السلوكي", "الإعاقة الجسمية"], ans: 1, exp: "Amentia مصطلح قديم يعني العته وهو أحد مصطلحات الإعاقة الذهنية." },
+  { q: "ما العنصر الأساسي الذي يجب توافره في البرامج الحركية للمعاقين؟", opts: ["الصعوبة الزائدة", "المرونة والتنوع والتكيف مع قدرات الطفل", "الاعتماد على التنافس الشديد", "تجنب الألعاب الجماعية"], ans: 1, exp: "المرونة والتنوع والتكيف مع قدرات الطفل وخصائصه شرط أساسي." },
+  { q: "ما الهدف من ألعاب الاستراتيجية والمتابعة مع المعاقين؟", opts: ["زيادة التنافس", "تطوير اتصال الطفل بمحيطه وتنمية اللغة الجسدية", "تحقيق السرعة القصوى", "تطوير العضلات الكبيرة فقط"], ans: 1, exp: "ألعاب الاستراتيجية تطور اتصال الطفل بالمحيط وتنمي اللغة الجسدية." },
+];
+
+const essayData = [
+  {
+    icon: "🧠", q: "ما هي خصائص الأطفال المعاقين عقلياً في الجوانب الجسمية والمعرفية والانفعالية؟",
+    ans: `<ul>
+      <li><strong>جسمياً:</strong> ضعف في التوازن والتنسيق الحركي، انخفاض اللياقة البدنية، مهارات ملاحقة ضعيفة.</li>
+      <li><strong>معرفياً:</strong> لا يصل لمستوى التجريد الكامل، صعوبة التعميم، ذاكرة قصيرة ضعيفة.</li>
+      <li><strong>انفعالياً:</strong> قد يعاني من إحباط، يحتاج تأكيداً وتشجيعاً، يعيش في الحاضر أكثر.</li>
+    </ul>`
+  },
+  {
+    icon: "📊", q: "فسّر التصنيف التربوي للإعاقة الذهنية وما المقصود بكل فئة؟",
+    ans: `<ul>
+      <li><strong>القابلون للتعلم (50-75):</strong> يستفيدون من التعليم العادي مع بطء.</li>
+      <li><strong>القابلون للتدريب (30-50):</strong> يتعلمون رعاية ذاتية ومهارات بسيطة.</li>
+      <li><strong>غير القابلين للتدريب (أقل من 30):</strong> يحتاجون رعاية مؤسسية كاملة.</li>
+    </ul>`
+  },
+  {
+    icon: "🎯", q: "اذكر أهداف البرامج الحركية للأطفال المعاقين عقلياً.",
+    ans: `<ul>
+      <li>تنمية مهارات الشخصية والنجاح في الأنشطة</li>
+      <li>تطوير المهارات الحركية الأساسية والقيادية</li>
+      <li>الاسترخاء والراحة</li>
+      <li>تنمية الاتجاهات الاجتماعية الإيجابية</li>
+      <li>تنمية الثقة بالنفس والشجاعة والتعاون</li>
+      <li>تطوير العادات الصحية الإيجابية</li>
+    </ul>`
+  },
+  {
+    icon: "💬", q: "كيف تساهم البرامج الحركية في علاج اضطرابات اللغة والكلام؟",
+    ans: `<ul>
+      <li><strong>التكامل الحسي الحركي:</strong> ربط الجسم بالعالم يبني المفاهيم اللغوية</li>
+      <li><strong>تحسين الانتباه والتركيز</strong> اللازمَين للتعلم اللغوي</li>
+      <li><strong>تطوير الذاكرة</strong> لتخزين الكلمات والقواعد</li>
+      <li><strong>زيادة الثقة بالنفس</strong> للتواصل مع الآخرين</li>
+      <li><strong>تحفيز اللغة التعبيرية</strong> عبر الكلمات المرتبطة بالحركة</li>
+    </ul>`
+  },
+  {
+    icon: "💪", q: "اذكر خمسة تمارين حركية لعلاج اضطرابات النطق مع هدف كل منها.",
+    ans: `<ul>
+      <li><strong>التنفس العميق:</strong> تقوية الجهاز التنفسي للنطق</li>
+      <li><strong>تمارين الشفاه:</strong> تحسين الأصوات الشفوية (و، م، ب)</li>
+      <li><strong>تمارين اللسان:</strong> تحسين الأصوات اللسانية (ت، د، ل، ر)</li>
+      <li><strong>النطق أمام المرآة:</strong> زيادة الوعي الذاتي وتصحيح الأخطاء</li>
+      <li><strong>ألعاب النفخ:</strong> تقوية عضلات الفم والتحكم في الهواء</li>
+    </ul>`
+  },
+  {
+    icon: "🔄", q: "ما الفرق بين الحركات البنائية وغير البنائية؟ مع أمثلة.",
+    ans: `<ul>
+      <li><strong>البنائية:</strong> حركات يمكن تحليلها وتعديلها وتطويرها (جري، وثب، مشي، حجل) — تشكّل الأساس الحركي.</li>
+      <li><strong>غير البنائية — تعبيرية:</strong> تتيح التعبير الحركي عن الانفعالات والأحاسيس.</li>
+      <li><strong>غير البنائية — خيالية:</strong> تعتمد على الخيال وتقليد الأشياء الحية (تقليد طيران طائر مثلاً).</li>
+    </ul>`
+  },
+  {
+    icon: "🦽", q: "ما أسباب الإعاقة الجسمية؟ صنّفها.",
+    ans: `<ul>
+      <li><strong>إصابات الجهاز العصبي:</strong> شلل دماغي، صرع، شلل أطفال</li>
+      <li><strong>الجهاز العضلي الهيكلي:</strong> تشوهات، ضمور عضلي</li>
+      <li><strong>الأمراض:</strong> سكري، روماتيزم، عوامل وراثية</li>
+      <li><strong>الحوادث والإصابات البيئية:</strong> صدمات وكسور</li>
+      <li><strong>عوامل ما قبل الولادة:</strong> نقص أوكسجين، أمراض خلال الحمل</li>
+    </ul>`
+  },
+  {
+    icon: "📋", q: "ما الإرشادات الواجب مراعاتها عند تقديم البرامج الحركية للمعاقين عقلياً؟",
+    ans: `<ul>
+      <li>مشاركة الطفل في مجموعة مناسبة</li>
+      <li>اختيار أنشطة بمستوى ذكاء المجموعة</li>
+      <li>مراعاة قدرات المعاقين وعدم مطالبتهم بما يفوق قدراتهم</li>
+      <li>التعليم بصور وأنماط بسيطة وقصيرة</li>
+      <li>تصميم ألعاب تضمن النجاح المتكرر</li>
+      <li>تشجيع العمل الجماعي</li>
+    </ul>`
+  },
+  {
+    icon: "🧩", q: "ما أوجه الشبه والاختلاف بين البرامج الحركية للمعاقين عقلياً والجسمياً؟",
+    ans: `<ul>
+      <li><strong>الشبه:</strong> كلاهما يهدف لتطوير المهارات الحركية والاجتماعية والنفسية، ومراعاة الفروق الفردية.</li>
+      <li><strong>الاختلاف في المعاق عقلياً:</strong> التركيز على البساطة، التكرار، التشجيع، الأنشطة القصيرة والمضمونة النجاح.</li>
+      <li><strong>الاختلاف في المعاق جسمياً:</strong> التركيز على التكيف الحركي مع الإعاقة، استخدام أدوات مساعدة، تنمية القوة العضلية في الأطراف السليمة.</li>
+    </ul>`
+  },
+  {
+    icon: "⭐", q: "لماذا تعدّ البرامج الحركية ركيزة أساسية في تنمية شخصية الطفل ذوي الإعاقة؟",
+    ans: `<ul>
+      <li>تنمي الشخصية والثقة بالنفس عبر تحقيق النجاح</li>
+      <li>توفر بيئة آمنة للتفاعل الاجتماعي</li>
+      <li>تطور مهارات التواصل اللغوي وغير اللفظي</li>
+      <li>تعالج جوانب متعددة في آن واحد: جسمية، عقلية، نفسية، اجتماعية</li>
+      <li>تُدمج الطفل في المجتمع وتقلل الوصمة والعزل</li>
+      <li>تُحسّن النطق والكلام عبر تقوية عضلات الجهاز الصوتي</li>
+    </ul>`
+  },
+];
+
+const keywords = [
+  { label: "أطفال معاقون عقلياً", en: "Mentally Handicapped Children" },
+  { label: "نمو حركي", en: "Motor Development" },
+  { label: "معاقون جسمياً", en: "Physically Handicapped" },
+  { label: "إعاقة ذهنية", en: "Mental Retardation" },
+  { label: "العته", en: "Amentia" },
+  { label: "قصور الفهم", en: "Oligophrenia" },
+  { label: "نقص ذهني", en: "Mental Deficiency" },
+  { label: "دون الطبيعي", en: "Mental Subnormality" },
+  { label: "القابلون للتعلم", en: "Educable" },
+  { label: "القابلون للتدريب", en: "Trainable" },
+  { label: "غير القابلين للتدريب", en: "Untrainable" },
+  { label: "حركات بنائية", en: "Constructive Movements" },
+  { label: "حركات تعبيرية", en: "Expressive Movements" },
+  { label: "حركات خيالية", en: "Imaginative Movements" },
+  { label: "مهارات حركية دقيقة", en: "Fine Motor Skills" },
+  { label: "التكامل الحسي الحركي", en: "Sensory-Motor Integration" },
+  { label: "اضطراب اللغة", en: "Language Disorder" },
+  { label: "اضطراب الكلام", en: "Speech Disorder" },
+];
+
+// ===== SCORE SYSTEM =====
+let totalScore = 0;
+let tfScore = 0, tfDone = 0;
+let mcqScore = 0, mcqDone = 0;
+
+function updateScore(points) {
+  totalScore += points;
+  document.getElementById('stickyScore').textContent = totalScore;
+}
+
+// ===== SECTION SWITCHER =====
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ===== RENDER T/F =====
+function renderTF() {
+  const container = document.getElementById('tfQuestions');
+  tfData.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'tf-card';
+    div.id = `tf-${i}`;
+    div.innerHTML = `
+      <div class="tf-q"><span class="q-num">${i+1}</span> ${item.q}</div>
+      <div class="tf-btns">
+        <button class="tf-btn true-btn" onclick="answerTF(${i}, true)">✅ صحيح</button>
+        <button class="tf-btn false-btn" onclick="answerTF(${i}, false)">❌ خطأ</button>
+      </div>
+      <div class="tf-answer" id="tf-ans-${i}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function answerTF(i, userAns) {
+  const item = tfData[i];
+  const card = document.getElementById(`tf-${i}`);
+  if (card.dataset.done) return;
+  card.dataset.done = 'true';
+
+  const isCorrect = userAns === item.ans;
+  const btns = card.querySelectorAll('.tf-btn');
+  btns.forEach(b => b.classList.add('disabled'));
+  btns[userAns ? 0 : 1].classList.add('selected', isCorrect ? 'correct' : 'wrong');
+
+  const ansDiv = document.getElementById(`tf-ans-${i}`);
+  ansDiv.className = `tf-answer show ${isCorrect ? 'correct-ans' : 'wrong-ans'}`;
+  ansDiv.innerHTML = `${isCorrect ? '✅ إجابة صحيحة! +2 نقطة' : '❌ إجابة خاطئة!'}<br>${item.exp}`;
+
+  if (isCorrect) { tfScore += 2; updateScore(2); }
+  tfDone++;
+  document.getElementById('tfScore').textContent = tfScore;
+  document.getElementById('tfDone').textContent = tfDone;
+  document.getElementById('tfProgress').style.width = (tfDone / tfData.length * 100) + '%';
+}
+
+// ===== RENDER MCQ =====
+function renderMCQ() {
+  const container = document.getElementById('mcqQuestions');
+  const letters = ['أ', 'ب', 'ج', 'د'];
+  mcqData.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'mcq-card';
+    let optsHtml = item.opts.map((o, j) => `
+      <button class="mcq-opt" onclick="answerMCQ(${i}, ${j})">
+        <span class="opt-letter">${letters[j]}</span> ${o}
+      </button>`).join('');
+    div.innerHTML = `
+      <div class="mcq-q"><span class="q-num" style="display:inline-flex;width:26px;height:26px;background:var(--orange);color:white;border-radius:50%;align-items:center;justify-content:center;font-size:12px;margin-left:8px;">${i+1}</span> ${item.q}</div>
+      <div class="mcq-opts" id="mcq-opts-${i}">${optsHtml}</div>
+      <div class="mcq-answer" id="mcq-ans-${i}"></div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function answerMCQ(i, j) {
+  const item = mcqData[i];
+  const opts = document.querySelectorAll(`#mcq-opts-${i} .mcq-opt`);
+  if (opts[0].classList.contains('disabled')) return;
+  const isCorrect = j === item.ans;
+  opts.forEach((o, k) => {
+    o.classList.add('disabled');
+    if (k === item.ans) o.classList.add('correct-opt');
+    else if (k === j && !isCorrect) o.classList.add('wrong-opt');
+  });
+  const ansDiv = document.getElementById(`mcq-ans-${i}`);
+  ansDiv.className = 'mcq-answer show';
+  ansDiv.innerHTML = `${isCorrect ? '✅ ممتاز! +3 نقاط — ' : '❌ الإجابة الصحيحة: '}<strong>${item.opts[item.ans]}</strong><br>${item.exp}`;
+  if (isCorrect) { mcqScore += 3; updateScore(3); }
+  mcqDone++;
+  document.getElementById('mcqScore').textContent = mcqScore;
+  document.getElementById('mcqDone').textContent = mcqDone;
+  document.getElementById('mcqProgress').style.width = (mcqDone / mcqData.length * 100) + '%';
+}
+
+// ===== RENDER ESSAY =====
+function renderEssay() {
+  const container = document.getElementById('essayCards');
+  essayData.forEach((item, i) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'flip-card-wrap';
+    wrap.onclick = () => wrap.classList.toggle('flipped');
+    wrap.innerHTML = `
+      <div class="flip-card-inner">
+        <div class="flip-front">
+          <div class="flip-icon">${item.icon}</div>
+          <h3>${item.q}</h3>
+          <div class="flip-hint">👆 اضغط للإجابة</div>
+        </div>
+        <div class="flip-back">
+          <h4>📋 الإجابة النموذجية</h4>
+          ${item.ans}
+        </div>
+      </div>
+    `;
+    container.appendChild(wrap);
+  });
+}
+
+// ===== RENDER KEYWORDS =====
+function renderKeywords() {
+  const wrap = document.getElementById('kwWrap');
+  keywords.forEach(k => {
+    const tag = document.createElement('div');
+    tag.className = 'keyword-tag';
+    tag.innerHTML = `🔑 ${k.label} <span style="opacity:0.7;font-size:11px;">${k.en}</span>`;
+    wrap.appendChild(tag);
+  });
+}
+
+// ===== INIT =====
+renderTF();
+renderMCQ();
+renderEssay();
+renderKeywords();
+</script>
+</body>
+</html>
